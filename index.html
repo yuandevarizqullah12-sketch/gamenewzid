@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Game News terbaru, update gaming, esports - GameNewzID</title>
+  <meta name="description" content="GameNewzID - Platform berita game modern dengan update terbaru dari IGN dan GameSpot. Berita esports, gaming, update game, review, dan informasi industri game terkini.">
+  <meta name="keywords" content="gaming news, esports news, game update, IGN news, GameSpot news, berita game, Minecraft, Roblox, FPS, Mobile gaming, Esports Indonesia">
+  <meta name="author" content="GameNewzID">
+  <meta name="robots" content="index, follow">
+  <!-- Google Fonts + smooth modern style -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', 'Roboto', system-ui, -apple-system, sans-serif;
+      background-color: #0a0c10;
+      color: #eef2ff;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* dark mode default */
+    :root {
+      --bg-primary: #0a0c10;
+      --bg-card: #13161f;
+      --bg-sidebar: #0f1118;
+      --border-color: #252a3a;
+      --text-primary: #f0f3fa;
+      --text-secondary: #a3b3d6;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --danger: #ef4444;
+    }
+
+    /* container */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* breaking ticker */
+    .ticker {
+      background: #1e1f2c;
+      border-bottom: 1px solid var(--border-color);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 10px 0;
+      font-size: 0.9rem;
+      color: #facc15;
+    }
+    .ticker-content {
+      display: inline-block;
+      animation: tickerScroll 30s linear infinite;
+      padding-left: 100%;
+    }
+    .ticker-item {
+      display: inline-block;
+      margin-right: 2.5rem;
+    }
+    .ticker-item a {
+      color: #facc15;
+      text-decoration: none;
+    }
+    .ticker-item a:hover {
+      text-decoration: underline;
+    }
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border-color);
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .logo {
+      font-size: 1.9rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #3b82f6, #a855f7);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+    }
+    .logo span {
+      color: #facc15;
+      background: none;
+      -webkit-background-clip: unset;
+      background-clip: unset;
+    }
+
+    /* layout grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 30px;
+      margin: 30px 0;
+    }
+
+    /* news cards grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+    }
+    .news-card {
+      background: var(--bg-card);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.2s;
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+    }
+    .news-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.6);
+      border-color: #3b82f680;
+    }
+    .card-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      background: #1f2538;
+      transition: 0.2s;
+    }
+    .card-content {
+      padding: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+    .card-title a {
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+    .card-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+      font-size: 0.75rem;
+    }
+    .source-badge {
+      background: #2d3748;
+      padding: 4px 10px;
+      border-radius: 30px;
+      font-weight: 500;
+    }
+    .source-IGN { background: #c5221f; color:white; }
+    .source-GameSpot { background: #107c10; color:white; }
+    .bookmark-btn {
+      background: none;
+      border: none;
+      color: #facc15;
+      font-size: 1.3rem;
+      cursor: pointer;
+      transition: 0.1s;
+    }
+    .readmore-btn {
+      background: var(--accent);
+      border: none;
+      padding: 6px 12px;
+      border-radius: 40px;
+      color: white;
+      font-weight: 500;
+      cursor: pointer;
+      font-size: 0.75rem;
+      transition: background 0.2s;
+    }
+    .readmore-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    /* sidebar */
+    .sidebar {
+      background: var(--bg-sidebar);
+      border-radius: 24px;
+      padding: 20px;
+      border: 1px solid var(--border-color);
+      position: sticky;
+      top: 20px;
+      height: fit-content;
+    }
+    .sidebar-widget {
+      margin-bottom: 28px;
+    }
+    .sidebar-widget h3 {
+      font-size: 1.2rem;
+      margin-bottom: 16px;
+      border-left: 3px solid var(--accent);
+      padding-left: 12px;
+    }
+    #searchInput {
+      width: 100%;
+      padding: 12px;
+      border-radius: 40px;
+      background: #1a1e2c;
+      border: 1px solid var(--border-color);
+      color: white;
+      font-family: inherit;
+    }
+    .category-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .cat-btn {
+      background: #1e2538;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 40px;
+      color: #b9c7e6;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    .cat-btn.active {
+      background: var(--accent);
+      color: white;
+    }
+    .trending-list, .bookmark-list {
+      list-style: none;
+    }
+    .trending-list li, .bookmark-list li {
+      margin-bottom: 12px;
+      border-bottom: 1px solid #2a2f3f;
+      padding-bottom: 8px;
+    }
+    .trending-list a, .bookmark-list a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .clear-bookmark {
+      background: none;
+      border: 1px solid #ef4444;
+      color: #ef4444;
+      padding: 4px 8px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      margin-top: 8px;
+      cursor: pointer;
+    }
+    /* skeleton */
+    .skeleton-card {
+      background: #13161f;
+      border-radius: 20px;
+      height: 320px;
+      animation: pulse 1.2s infinite;
+    }
+    @keyframes pulse {
+      0% { opacity: 0.6; }
+      50% { opacity: 1; }
+      100% { opacity: 0.6; }
+    }
+    /* modal */
+    .modal-overlay {
+      position: fixed;
+      top:0; left:0; width:100%; height:100%;
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      visibility: hidden;
+      opacity: 0;
+      transition: 0.2s;
+    }
+    .modal-container {
+      background: var(--bg-card);
+      max-width: 750px;
+      width: 90%;
+      max-height: 85vh;
+      border-radius: 28px;
+      overflow-y: auto;
+      padding: 20px;
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      right: 20px;
+      top: 16px;
+      font-size: 28px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      color: white;
+    }
+    .modal-img {
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
+      border-radius: 16px;
+      margin: 16px 0;
+    }
+    .adsense-box {
+      text-align: center;
+      margin: 20px 0;
+      background: #1f2937;
+      padding: 20px;
+      border-radius: 16px;
+      font-size: 0.8rem;
+      color: #9ca3af;
+      border: 1px dashed #4b5563;
+    }
+    .related-news {
+      margin-top: 24px;
+    }
+    .related-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .related-item {
+      background: #1e2538;
+      border-radius: 14px;
+      padding: 10px;
+      flex: 1;
+      min-width: 130px;
+      cursor: pointer;
+    }
+    .footer {
+      text-align: center;
+      padding: 24px;
+      border-top: 1px solid var(--border-color);
+      margin-top: 20px;
+      font-size: 0.8rem;
+    }
+    @media (max-width: 850px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: static;
+        margin-top: 20px;
+      }
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    button, .readmore-btn, .bookmark-btn {
+      cursor: pointer;
+    }
+    img.lazy {
+      transition: 0.2s;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 40px;
+      background: #13161f;
+      border-radius: 30px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="ticker" id="breakingTicker">
+  <div class="ticker-content" id="tickerInner">Memuat berita terkini...</div>
+</div>
+
+<div class="container">
+  <header class="header">
+    <div class="logo">Game<span>Newz</span>ID</div>
+    <div style="font-size:0.85rem;">⚡ Update Gaming & Esports</div>
+  </header>
+
+  <div class="main-grid">
+    <!-- MAIN CONTENT -->
+    <main>
+      <h1 style="font-size: 1.8rem; margin-bottom: 24px;">🔥 Berita Game Terbaru</h1>
+      <div id="newsContainer" class="cards-grid">
+        <!-- skeleton loaders muncul via JS -->
+      </div>
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-widget">
+        <h3>🔍 Cari Berita</h3>
+        <input type="text" id="searchInput" placeholder="Cari judul berita...">
+      </div>
+      <div class="sidebar-widget">
+        <h3>📂 Kategori</h3>
+        <div class="category-buttons" id="categoryFilterContainer">
+          <!-- Buttons: Minecraft, Roblox, FPS, Mobile, Esports -->
+        </div>
+      </div>
+      <div class="sidebar-widget">
+        <h3>🔥 Trending (Terbaru)</h3>
+        <ul class="trending-list" id="trendingList">
+          <li>Memuat...</li>
+        </ul>
+      </div>
+      <div class="sidebar-widget">
+        <h3>🔖 Bookmark</h3>
+        <div id="bookmarkListContainer">
+          <ul class="bookmark-list" id="bookmarkList"></ul>
+          <button id="clearBookmarksBtn" class="clear-bookmark">Hapus semua</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <footer class="footer">
+    <p>© 2026 GameNewzID - Sumber: IGN, GameSpot. Berita game terbaru & esports.</p>
+  </footer>
+</div>
+
+<!-- MODAL STRUCTURE -->
+<div id="articleModal" class="modal-overlay">
+  <div class="modal-container">
+    <button class="modal-close" id="closeModalBtn">&times;</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+  // ---------- GLOBALS ----------
+  let masterNews = [];         // all raw news combined sorted
+  let filteredNews = [];
+  let activeCategory = "ALL";
+  let searchQuery = "";
+  let bookmarkSet = new Set(); // store article link as unique id
+
+  // DOM elements
+  const newsContainer = document.getElementById('newsContainer');
+  const searchInput = document.getElementById('searchInput');
+  const categoryFilterDiv = document.getElementById('categoryFilterContainer');
+  const trendingListEl = document.getElementById('trendingList');
+  const bookmarkListEl = document.getElementById('bookmarkList');
+  const clearBookmarksBtn = document.getElementById('clearBookmarksBtn');
+  const modalOverlay = document.getElementById('articleModal');
+  const modalContentDiv = document.getElementById('modalContent');
+
+  // category list fixed
+  const CATEGORIES = ["Minecraft", "Roblox", "FPS", "Mobile", "Esports"];
+
+  // ---------- UTILS ----------
+  function stripHtml(html) {
+    let tmp = document.createElement("div");
+    tmp.innerHTML = html;
+    return tmp.textContent || tmp.innerText || "";
+  }
+
+  function truncateText(text, maxLen = 110) {
+    if (!text) return "";
+    let clean = stripHtml(text);
+    return clean.length > maxLen ? clean.slice(0, maxLen) + "…" : clean;
+  }
+
+  // extract image from rss2json item or fallback from description
+  function getImageFromItem(item) {
+    if (item.thumbnail && item.thumbnail.startsWith("http")) return item.thumbnail;
+    if (item.enclosure && item.enclosure.link) return item.enclosure.link;
+    let match = item.description && item.description.match(/<img[^>]+src="([^">]+)"/);
+    if (match && match[1]) return match[1];
+    return "https://placehold.co/600x400/1e293b/3b82f6?text=Game+News";
+  }
+
+  // auto assign categories
+  function assignCategoryToArticle(title, description) {
+    let text = (title + " " + (description || "")).toLowerCase();
+    let cats = [];
+    if (text.includes("minecraft")) cats.push("Minecraft");
+    if (text.includes("roblox")) cats.push("Roblox");
+    if (/fps|first person shooter|call of duty|battlefield|counter-strike|overwatch/i.test(text)) cats.push("FPS");
+    if (/mobile|android|ios|mobile gaming|pubg mobile|mlbb|mobile legends/i.test(text)) cats.push("Mobile");
+    if (/esports|e-sports|tournament|league of legends|valorant|dota|competitive/i.test(text)) cats.push("Esports");
+    return cats;
+  }
+
+  // Fetch RSS via rss2json
+  async function fetchRSS(url, sourceName) {
+    const proxyUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(url)}`;
+    try {
+      const res = await fetch(proxyUrl);
+      const data = await res.json();
+      if (data.status !== "ok") return [];
+      return data.items.map(item => ({
+        title: item.title || "No title",
+        link: item.link,
+        pubDate: new Date(item.pubDate),
+        description: item.description ? stripHtml(item.description).substring(0, 300) : "Baca berita selengkapnya di sumber.",
+        fullDescription: item.description || "",
+        thumbnail: getImageFromItem(item),
+        source: sourceName,
+        categories: []
+      }));
+    } catch (err) {
+      console.warn(`Gagal fetch ${sourceName}`, err);
+      return [];
+    }
+  }
+
+  async function loadAllNews() {
+    const IGN_URL = "https://feeds.feedburner.com/ign/news";
+    const GAMESPOT_URL = "https://www.gamespot.com/feeds/news/";
+    const [ignItems, gsItems] = await Promise.all([
+      fetchRSS(IGN_URL, "IGN"),
+      fetchRSS(GAMESPOT_URL, "GameSpot")
+    ]);
+    let combined = [...ignItems, ...gsItems];
+    combined = combined.sort((a,b) => b.pubDate - a.pubDate);
+    // assign categories
+    combined.forEach(article => {
+      article.categories = assignCategoryToArticle(article.title, article.description);
+    });
+    masterNews = combined;
+    // restore bookmarks from localStorage
+    loadBookmarks();
+    applyFiltersAndRender();
+    updateTrending();
+    updateBreakingTicker(combined);
+    return combined;
+  }
+
+  // Bookmark handlers
+  function loadBookmarks() {
+    const saved = localStorage.getItem("gameNewsBookmarks");
+    if (saved) {
+      const arr = JSON.parse(saved);
+      bookmarkSet = new Set(arr);
+    } else bookmarkSet = new Set();
+    updateBookmarkUI();
+  }
+  function saveBookmarks() {
+    localStorage.setItem("gameNewsBookmarks", JSON.stringify([...bookmarkSet]));
+    updateBookmarkUI();
+  }
+  function toggleBookmark(link) {
+    if (bookmarkSet.has(link)) bookmarkSet.delete(link);
+    else bookmarkSet.add(link);
+    saveBookmarks();
+    renderNewsCards(filteredNews); // refresh cards
+    updateBookmarkUI();
+  }
+  function updateBookmarkUI() {
+    const bookmarkItems = masterNews.filter(n => bookmarkSet.has(n.link));
+    if (bookmarkItems.length === 0) {
+      bookmarkListEl.innerHTML = "<li>Belum ada bookmark</li>";
+      return;
+    }
+    bookmarkListEl.innerHTML = bookmarkItems.map(item => `
+      <li><a class="bookmark-title-link" data-link="${item.link}" data-title="${escapeHtml(item.title)}">📌 ${escapeHtml(item.title.substring(0, 50))}</a></li>
+    `).join('');
+    document.querySelectorAll('.bookmark-title-link').forEach(el => {
+      el.addEventListener('click', (e) => {
+        const link = el.getAttribute('data-link');
+        const found = masterNews.find(n => n.link === link);
+        if (found) openModal(found);
+        else window.open(link, '_blank');
+      });
+    });
+  }
+  function escapeHtml(str) {
+    return str.replace(/[&<>]/g, function(m) {
+      if (m === '&') return '&amp;';
+      if (m === '<') return '&lt;';
+      if (m === '>') return '&gt;';
+      return m;
+    });
+  }
+
+  // Filter + search
+  function applyFiltersAndRender() {
+    let filtered = [...masterNews];
+    if (searchQuery.trim() !== "") {
+      filtered = filtered.filter(article => article.title.toLowerCase().includes(searchQuery.toLowerCase()));
+    }
+    if (activeCategory !== "ALL") {
+      filtered = filtered.filter(article => article.categories.includes(activeCategory));
+    }
+    filteredNews = filtered;
+    renderNewsCards(filteredNews);
+  }
+  
+  function renderNewsCards(newsArray) {
+    if (!newsArray.length) {
+      newsContainer.innerHTML = `<div class="empty-state">📭 Tidak ada berita sesuai filter. Coba kata kunci lain.</div>`;
+      return;
+    }
+    newsContainer.innerHTML = newsArray.map(article => {
+      const isBookmarked = bookmarkSet.has(article.link);
+      return `
+        <article class="news-card">
+          <img class="card-img" src="${article.thumbnail}" alt="${escapeHtml(article.title)}" loading="lazy" onerror="this.src='https://placehold.co/600x400/1e293b/3b82f6?text=Image+Not+Found'">
+          <div class="card-content">
+            <h2 class="card-title">${escapeHtml(article.title)}</h2>
+            <p class="card-desc">${truncateText(article.description, 100)}</p>
+            <div class="card-meta">
+              <span class="source-badge source-${article.source === 'IGN' ? 'IGN' : 'GameSpot'}">${article.source}</span>
+              <div>
+                <button class="bookmark-btn" data-link="${article.link}">${isBookmarked ? '★' : '☆'}</button>
+                <button class="readmore-btn" data-article-idx="${article.link}">Read More</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('');
+    // attach bookmark & readmore events
+    document.querySelectorAll('.bookmark-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const link = btn.getAttribute('data-link');
+        toggleBookmark(link);
+      });
+    });
+    document.querySelectorAll('.readmore-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const link = btn.getAttribute('data-article-idx');
+        const article = masterNews.find(a => a.link === link);
+        if (article) openModal(article);
+      });
+    });
+  }
+
+  // MODAL + RELATED NEWS + ADSENSE placeholder
+  function openModal(article) {
+    const related = masterNews.filter(n => n.link !== article.link && n.categories.some(cat => article.categories.includes(cat))).slice(0, 3);
+    const fullDesc = article.fullDescription ? stripHtml(article.fullDescription) : article.description;
+    const imgSrc = article.thumbnail;
+    modalContentDiv.innerHTML = `
+      <h2 style="font-size:1.8rem;">${escapeHtml(article.title)}</h2>
+      <img src="${imgSrc}" alt="${escapeHtml(article.title)}" style="width:100%; border-radius:18px; margin:15px 0;" loading="lazy">
+      <!-- AdSense Placement: setelah gambar, sebelum isi artikel -->
+      <div class="adsense-box">
+        <!-- Google AdSense Script placeholder -->
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-xxxxxxxxxxxx" data-ad-slot="1234567890" data-ad-format="auto"></ins>
+        <p style="font-size:12px;">Advertisement</p>
+      </div>
+      <div style="margin: 20px 0; line-height:1.6;">
+        <p>${escapeHtml(fullDesc.length > 400 ? fullDesc.substring(0,800) : fullDesc)}</p>
+        <a href="${article.link}" target="_blank" style="color:var(--accent); display:inline-block; margin-top:14px;">🔗 Baca artikel asli →</a>
+      </div>
+      <div class="related-news">
+        <h3>📰 Berita Terkait</h3>
+        <div class="related-cards">
+          ${related.map(rel => `
+            <div class="related-item" data-link="${rel.link}">
+              <img src="${rel.thumbnail}" style="width:100%; height:80px; object-fit:cover; border-radius:12px;" loading="lazy">
+              <p style="font-size:0.75rem; margin-top:6px;">${escapeHtml(rel.title.substring(0,55))}</p>
+            </div>
+          `).join('')}
+          ${related.length === 0 ? '<p>Tidak ada berita terkait saat ini.</p>' : ''}
+        </div>
+      </div>
+    `;
+    // attach click on related items
+    document.querySelectorAll('.related-item').forEach(el => {
+      el.addEventListener('click', () => {
+        const link = el.getAttribute('data-link');
+        const art = masterNews.find(a => a.link === link);
+        if (art) openModal(art);
+      });
+    });
+    modalOverlay.style.visibility = "visible";
+    modalOverlay.style.opacity = "1";
+  }
+  function closeModal() {
+    modalOverlay.style.visibility = "hidden";
+    modalOverlay.style.opacity = "0";
+  }
+
+  // Trending (latest 5)
+  function updateTrending() {
+    const latest = [...masterNews].sort((a,b)=>b.pubDate - a.pubDate).slice(0,5);
+    if(latest.length===0) trendingListEl.innerHTML = "<li>Belum ada data</li>";
+    else trendingListEl.innerHTML = latest.map(art => `<li><a class="trending-link" data-link="${art.link}">🔥 ${escapeHtml(art.title.substring(0,55))}</a></li>`).join('');
+    document.querySelectorAll('.trending-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const artLink = link.getAttribute('data-link');
+        const found = masterNews.find(n => n.link === artLink);
+        if(found) openModal(found);
+        else window.open(artLink, '_blank');
+      });
+    });
+  }
+
+  // Breaking news ticker
+  function updateBreakingTicker(news) {
+    const tickerInner = document.getElementById('tickerInner');
+    if(!news.length) { tickerInner.innerHTML = "<span>⚡ Berita terbaru akan segera hadir</span>"; return; }
+    const latestFive = news.slice(0,8);
+    const tickerHtml = latestFive.map(art => `<span class="ticker-item"><a class="ticker-news-link" data-link="${art.link}">⚡ ${escapeHtml(art.title)}</a></span>`).join('');
+    tickerInner.innerHTML = tickerHtml;
+    document.querySelectorAll('.ticker-news-link').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        const link = el.getAttribute('data-link');
+        const art = masterNews.find(n=> n.link === link);
+        if(art) openModal(art);
+      });
+    });
+  }
+
+  // Render category buttons
+  function initCategoryUI() {
+    categoryFilterDiv.innerHTML = `<button class="cat-btn ${activeCategory === 'ALL' ? 'active' : ''}" data-cat="ALL">Semua</button>` +
+      CATEGORIES.map(cat => `<button class="cat-btn ${activeCategory === cat ? 'active' : ''}" data-cat="${cat}">${cat}</button>`).join('');
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.getAttribute('data-cat');
+        applyFiltersAndRender();
+        initCategoryUI(); // refresh active state
+      });
+    });
+  }
+  
+  function searchListener() {
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      applyFiltersAndRender();
+    });
+  }
+  // loading skeleton + auto refresh
+  let refreshInterval;
+  async function init() {
+    newsContainer.innerHTML = Array(4).fill().map(()=> '<div class="skeleton-card"></div>').join('');
+    initCategoryUI();
+    searchListener();
+    clearBookmarksBtn.addEventListener('click', () => {
+      bookmarkSet.clear();
+      saveBookmarks();
+      renderNewsCards(filteredNews);
+      updateBookmarkUI();
+    });
+    await loadAllNews();
+    // auto refresh tiap 5 menit
+    if(refreshInterval) clearInterval(refreshInterval);
+    refreshInterval = setInterval(async () => {
+      await loadAllNews();
+      applyFiltersAndRender();
+      updateTrending();
+    }, 5 * 60 * 1000);
+    // modal close
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    modalOverlay.addEventListener('click', (e) => { if(e.target === modalOverlay) closeModal(); });
+  }
+  init();
+</script>
+</body>
+</html>
